@@ -1,0 +1,43 @@
+---------------------------------------------------------------------------------------------------------
+
+The sugest memory bank looks good, but I do not want a memory bank to be specific to a project. It should be generic to software engineering, like a software engineering uses same patterns to create ship a project everytime. For example, initial research, tech stacks, databases, secrets and networking. So, my thinking is, there should be a separate file for each important component knowledge like, databases related, tech stack related, networking related, important/smart decisions we make for optimizations, tradeoffs we take for relaaibality and maintainablity, overall architerture design and diagram which gets updated through out the project building, and many more.
+Basically, my intention is that, AI will then have to go inside a specific file only for a specific work like getting, updating or deleting a knowledge. There should never be a randomness, halucination or guess work with the AI model. It will refer to actual knowledge only of what we have discovered till that point and bring more whenever necessary from official documentation. So, that if anything is incorrect it can point out anytime during whole development journey. The most important point for me is, the incorrect knowledge, because if we set the incorrect knowledge at start only then whatever we build will be incorrect only, as we will be using that same incorrect knowledge. So, it is very important to catch the incorrectness in the memory bank.
+-----
+
+----------------------------------------------------------------------------------------------------------
+
+<repo-root>/
+├── AGENTS.md                           # AI operating rules: read 00-index.md first, zero-guesswork & correction rules
+└── memory-bank/
+    ├── 00-index.md                     # Map of every file + when to read/update it + verification legend
+    ├── 01-domain-and-research.md       # Business domain, requirements, SLAs, initial research & open unknowns
+    ├── 02-architecture.md              # Living high-level architecture, component boundaries & Mermaid diagrams
+    ├── 03-tech-stack.md                # Languages, frameworks, exact versions, build tools & approved libraries
+    ├── 04-databases.md                 # Schemas, indexes, partitioning, pooling, migrations & metadata tables
+    ├── 05-apis-and-integrations.md     # Internal/external API contracts, sync/async, idempotency & rate limits
+    ├── 06-networking-and-secrets.md    # VPC, IAM, service-to-service auth, Secret Manager, TLS/mTLS & egress
+    ├── 07-decisions-and-tradeoffs.md   # Optimizations, reliability/maintainability tradeoffs & rejected options
+    ├── 08-active-context.md            # Current focus, completed work, next steps & active blockers
+    └── components/                     # Per-service / per-job / per-module specs (loaded only when touching it)
+        └── <component-name>.md         # e.g., transfer-job.md, notification-job.md, reconciliation-job.md
+
+--------------
+
+-----------------------------------------------
+There will be some constant requirements by me like, 
+- Everything must be crisp and in simple common English, like Memory bank content, explanations in chat, summaries etc.
+- Never execute any commands which makes changes, like git commands. Always do only reading. If there is anything specifically told by me then only make the changes.
+- We should never be blocked for anything, like decisions from architects, DBA recommandations and many more like these. Always think whatever is best and accurate for our use case, at last we will review will architects or anyone else.
+- Never use any fancy things, like difficult vocabulary, extra designing, fancy emojis. Keep everythimg simple, decent and cool.
+- Whatever you are not sure, always ask me, never assume what I will like or do. But make sure that is worth asking me.
+- Be creative, but also not complicate things unnecessarly. Everything can be made simple and achieved with proper execution and making sure we are on right path.
+- Whever necessary we will do some extra work, but we do not want to make things unnecessarly creative or automatic. Focus on whatever is actually needed and important.
+
+Everytime AI model runs, I want it to keep these things in mind. So, what will be the best way to fit these?
+
+
+-----------------------------------------------------------
+
+Some improvements -
+User means me, so use my name wherever needed, like, Anis stated.
+Also, some scenariosn will be there, that I want things to be in a way like, Idempotency needed by Transfer service, this will not be a assumption, because I want it to be and I feel this is correct according to me, so that later if for some reason that doesnt happen we have the track of it and then we can update it with what we got at last.
